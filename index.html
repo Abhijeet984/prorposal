@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>For My Madam Jii ❤️</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: Arial;
+    background: linear-gradient(to right, #ff758c, #ff7eb3);
+    color: white;
+    text-align: center;
+}
+
+.container {
+    margin-top: 80px;
+}
+
+button {
+    padding: 12px 25px;
+    font-size: 18px;
+    margin: 10px;
+    border: none;
+    border-radius: 25px;
+    cursor: pointer;
+}
+
+.yes { background: #28a745; color: white; }
+.no { background: #dc3545; color: white; }
+
+.hidden { display: none; }
+
+video {
+    margin-top: 20px;
+    width: 300px;
+    border-radius: 15px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<!-- PAGE 1 -->
+<div id="page1">
+    <h1>Will you be my forever ❤️</h1>
+    <p>I wanna hold your hand till my last breath 💫</p>
+
+    <button class="yes" onclick="page1Yes()">YES 💖</button>
+    <button class="no" onclick="goPage2()">NO 💔</button>
+</div>
+
+<!-- PAGE 2 -->
+<div id="page2" class="hidden">
+    <h1>😢 arrey yesha mat karo dard hota hey</h1>
+
+    <button class="yes" onclick="page2Yes()">YES 💖</button>
+    <button class="no" onclick="goPage3()">NO 💔</button>
+</div>
+
+<!-- PAGE 3 -->
+<div id="page3" class="hidden">
+    <h1>🥺 man jao na madam jii naraj mat ho</h1>
+
+    <button id="yesBtn" class="yes" onclick="finalYes()">YES 💖</button>
+    <button id="noBtn" class="no" onclick="makeYes()">NO 💔</button>
+</div>
+
+<!-- FINAL PAGE -->
+<div id="finalPage" class="hidden">
+    <h1>💖 I KNEW IT MADAM JII 💖</h1>
+    <h2>yehaaaa huuuuuuuu 🎉</h2>
+
+    <!-- 🎥 ENJOY VIDEO -->
+    <video id="enjoyVideo" controls autoplay loop>
+        <source src="enjoy.mp4.mp4" type="video/mp4">
+    </video>
+
+    <div class="message-box">
+            <p>💌 Shall we go for a date, will it be possible?</p>
+
+        <input type="text" id="reply" placeholder="Type your answer..."
+        style="padding:10px;border-radius:20px;border:none;width:250px;text-align:center;">
+
+        <br><br>
+
+        <button class="yes" onclick="sendMessage()">Send 💌</button>
+
+        <p id="response"></p>
+    </div>
+</div>
+
+</div>
+
+<script>
+
+// PAGE CONTROL
+function show(page) {
+    document.getElementById("page1").classList.add("hidden");
+    document.getElementById("page2").classList.add("hidden");
+    document.getElementById("page3").classList.add("hidden");
+    document.getElementById("finalPage").classList.add("hidden");
+
+    document.getElementById(page).classList.remove("hidden");
+}
+
+// PAGE 1
+function goPage2() { show("page2"); }
+function page1Yes() { show("finalPage"); }
+
+// PAGE 2
+function goPage3() { show("page3"); }
+function page2Yes() { show("finalPage"); }
+
+// PAGE 3
+function finalYes() { show("finalPage"); }
+
+// NO becomes YES
+function makeYes() {
+    let noBtn = document.getElementById("noBtn");
+
+    noBtn.innerText = "YES 💖";
+    noBtn.classList.remove("no");
+    noBtn.classList.add("yes");
+
+    noBtn.onclick = finalYes;
+}
+
+// FINAL MESSAGE
+function sendMessage() {
+    let reply = document.getElementById("reply").value;
+
+    if (reply.trim() !== "") {
+        document.getElementById("response").innerText =
+            "Aww ❤️ Can't wait for our date 😍";
+    } else {
+        document.getElementById("response").innerText =
+            "Please write something 💌";
+    }
+}
+
+</script>
+
+</body>
+</html>
