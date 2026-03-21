@@ -9,8 +9,9 @@ body {
     margin: 0;
     font-family: Arial;
     background: linear-gradient(to right, #ff758c, #ff7eb3);
-    color: green;
+    color: white;
     text-align: center;
+    overflow-x: hidden;
 }
 
 .container {
@@ -34,7 +35,35 @@ button {
 video {
     margin-top: 20px;
     width: 300px;
-    border-radius: 15px;
+    border-radius: 20px;
+}
+
+/* 💖 Falling animation */
+.fall {
+    position: fixed;
+    top: -50px;
+    font-size: 24px;
+    animation: fall 5s linear infinite;
+    z-index: 999;
+}
+
+@keyframes fall {
+    0% {
+        transform: translateY(0) rotate(0deg);
+        opacity: 1;
+    }
+    100% {
+        transform: translateY(100vh) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+input {
+    padding: 10px;
+    border-radius: 20px;
+    border: none;
+    width: 250px;
+    text-align: center;
 }
 </style>
 </head>
@@ -73,17 +102,15 @@ video {
     <h1>💖 I KNEW IT MADAM JII 💖</h1>
     <h2>yehaaaa huuuuuuuu 🎉</h2>
 
-    <!-- 🎥 ENJOY VIDEO -->
-    <video id="enjoyVideo" controls autoplay muted loop playsinline>
-        <source src="enjoy.mp4.mp4" type="video/mp4">
+    <!-- 🎥 VIDEO -->
+    <video  src="enjoy.mp4.mp4" autoplay controls >
+        <source src="enjoy.mp4.mp4" type="enjoy/mp4">
     </video>
 
-    <div class="message-box">
-            <p>💌 Shall we go for a date, will it be possible?</p>
+    <div>
+        <p>💌 Shall we go for a date, will it be possible?</p>
 
-        <input type="text" id="reply" placeholder="Type your answer..."
-        style="padding:10px;border-radius:20px;border:none;width:250px;text-align:center;">
-
+        <input type="text" id="reply" placeholder="Type your answer...">
         <br><br>
 
         <button class="yes" onclick="sendMessage()">Send 💌</button>
@@ -95,6 +122,27 @@ video {
 </div>
 
 <script>
+
+// 💖 Falling hearts & flowers
+function startFalling() {
+    setInterval(() => {
+        let item = document.createElement("div");
+        item.className = "fall";
+
+        let symbols = ["💖","❤️","🌸","🌹","💐","💖","🌸","❤️","🌹","💐"];
+        item.innerText = symbols[Math.floor(Math.random() * symbols.length)];
+
+        item.style.left = Math.random() * 100 + "vw";
+        item.style.fontSize = (20 + Math.random() * 30) + "px";
+
+        document.body.appendChild(item);
+
+        setTimeout(() => {
+            item.remove();
+        }, 5000);
+
+    }, 200);
+}
 
 // PAGE CONTROL
 function show(page) {
@@ -108,14 +156,23 @@ function show(page) {
 
 // PAGE 1
 function goPage2() { show("page2"); }
-function page1Yes() { show("finalPage"); }
+function page1Yes() {
+    startFalling();
+    show("finalPage");
+}
 
 // PAGE 2
 function goPage3() { show("page3"); }
-function page2Yes() { show("finalPage"); }
+function page2Yes() {
+    startFalling();
+    show("finalPage");
+}
 
 // PAGE 3
-function finalYes() { show("finalPage"); }
+function finalYes() {
+    startFalling();
+    show("finalPage");
+}
 
 // NO becomes YES
 function makeYes() {
@@ -128,7 +185,7 @@ function makeYes() {
     noBtn.onclick = finalYes;
 }
 
-// FINAL MESSAGE
+// MESSAGE
 function sendMessage() {
     let reply = document.getElementById("reply").value;
 
